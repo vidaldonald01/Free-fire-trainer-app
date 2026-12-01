@@ -1,72 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Fire Guide App</title>
+  <title>FF Tactical Lab — Pro Free Fire Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
+  <div class="bg-glow"></div>
+
   <div class="app-shell">
     <header class="hero">
-      <div>
-        <span class="eyebrow">Free Fire Trainer</span>
-        <h1>Mobile-responsive FF guide app</h1>
-        <p>Master your role, build characters, compare weapons, and generate sensitivities.</p>
+      <div class="hero-top">
+        <span class="eyebrow"><i class="bx bxs-flame"></i> FF Tactical Lab v2.0</span>
+        <span class="status-pill"><span class="pulse-dot"></span> OB-Ready • 200 Max Sens</span>
       </div>
+      <h1>Free Fire Pro Trainer &amp; Loadout Lab</h1>
+      <p>Optimize 4-slot character combos, benchmark weapons head-to-head, dial in 200-scale device sensitivities, and
+        warm up your reflexes.</p>
     </header>
 
-    <nav class="tab-nav">
-      <button class="tab-button active" data-section="role-improver">Role Improver</button>
-      <button class="tab-button" data-section="character-builder">Character Builder</button>
-      <button class="tab-button" data-section="weapon-comparator">Weapon Comparator</button>
-      <button class="tab-button" data-section="weapon-library">Weapon Library</button>
-      <button class="tab-button" data-section="sensitivity-generator">Sensitivity Gen</button>
+    <nav class="tab-nav" aria-label="Trainer Tools">
+      <button class="tab-button active" data-section="role-improver">
+        <i class="bx bx-target-lock"></i> Role Mastery
+      </button>
+      <button class="tab-button" data-section="character-builder">
+        <i class="bx bx-user-plus"></i> 4-Slot Combo
+      </button>
+      <button class="tab-button" data-section="weapon-comparator">
+        <i class="bx bx-transfer-alt"></i> Weapon Compare
+      </button>
+      <button class="tab-button" data-section="weapon-library">
+        <i class="bx bx-book-open"></i> Armory
+      </button>
+      <button class="tab-button" data-section="sensitivity-generator">
+        <i class="bx bx-slider-alt"></i> 200-Max Sens
+      </button>
+      <button class="tab-button" data-section="aim-trainer">
+        <i class="bx bx-crosshair"></i> Reflex Drill
+      </button>
     </nav>
 
-    <div class="sections-container">
+    <main class="sections-container">
+      <!-- 1. ROLE IMPROVER -->
       <section id="role-improver" class="section-panel active">
         <div class="card">
-          <h2>Role Improver</h2>
-          <p>Choose your role and get a focused improvement plan for Free Fire squad play.</p>
+          <div class="card-header">
+            <div>
+              <h2>Squad Role Mastery</h2>
+              <p class="subtitle">Select your Clash Squad or Battle Royale role for tactical drills, loadout priority,
+                and positioning rules.</p>
+            </div>
+          </div>
+
           <div class="field-group">
-            <label for="roleSelect">Select your role</label>
+            <label for="roleSelect">Select Your Squad Role</label>
             <select id="roleSelect">
-              <option value="attacker">Attacker</option>
-              <option value="defender">Defender</option>
-              <option value="support">Support</option>
-              <option value="sniper">Sniper</option>
-              <option value="rush">Rush</option>
+              <option value="rusher">Rusher (Entry Fragger)</option>
+              <option value="attacker">Attacker (Mid-Range Flanker)</option>
+              <option value="sniper">Sniper (Long-Range Pick)</option>
+              <option value="support">Support (Medic &amp; Utility)</option>
+              <option value="defender">Defender (Anchor / Zone Hold)</option>
             </select>
           </div>
+
           <div id="roleOutput" class="output-box"></div>
         </div>
       </section>
 
+      <!-- 2. 4-SLOT CHARACTER BUILDER -->
       <section id="character-builder" class="section-panel">
         <div class="card">
-          <h2>Character Skill Builder</h2>
-          <p>Pick a character and playstyle to see the best skill configuration and synergy tips.</p>
-          <div class="field-group">
-            <label for="characterSelect">Character</label>
-            <select id="characterSelect"></select>
+          <div class="card-header">
+            <div>
+              <h2>4-Slot Character Skill Builder</h2>
+              <p class="subtitle">Build a tournament-legal Free Fire combo (1 Active + 3 Passive slots) or apply a
+                one-click meta preset.</p>
+            </div>
           </div>
-          <div class="field-group">
-            <label for="skillStyleSelect">Playstyle</label>
-            <select id="skillStyleSelect">
-              <option value="aggressive">Aggressive</option>
-              <option value="balanced">Balanced</option>
-              <option value="support">Support</option>
-            </select>
+
+          <div class="preset-bar">
+            <span class="preset-label">Quick Presets:</span>
+            <button type="button" class="chip-btn" data-preset="cs-rush">CS Rush God</button>
+            <button type="button" class="chip-btn" data-preset="br-rank">BR Rank Survivor</button>
+            <button type="button" class="chip-btn" data-preset="one-tap">One-Tap / Sniper</button>
+            <button type="button" class="chip-btn" data-preset="squad-medic">Squad Support</button>
           </div>
+
+          <div class="row-grid">
+            <div class="field-group">
+              <label for="activeCharSelect"><i class="bx bxs-zap"></i> Active Skill Slot</label>
+              <select id="activeCharSelect"></select>
+            </div>
+            <div class="field-group">
+              <label for="passive1Select"><i class="bx bx-shield-quarter"></i> Passive Slot 1</label>
+              <select id="passive1Select"></select>
+            </div>
+            <div class="field-group">
+              <label for="passive2Select"><i class="bx bx-shield-quarter"></i> Passive Slot 2</label>
+              <select id="passive2Select"></select>
+            </div>
+            <div class="field-group">
+              <label for="passive3Select"><i class="bx bx-shield-quarter"></i> Passive Slot 3</label>
+              <select id="passive3Select"></select>
+            </div>
+          </div>
+
           <div id="skillOutput" class="output-box"></div>
         </div>
       </section>
 
+      <!-- 3. WEAPON COMPARATOR -->
       <section id="weapon-comparator" class="section-panel">
         <div class="card">
-          <h2>Weapon Comparator</h2>
-          <p>Compare two weapons by damage, range, fire rate, and best use cases.</p>
+          <div class="card-header">
+            <div>
+              <h2>Head-to-Head Weapon Comparator</h2>
+              <p class="subtitle">Compare damage, fire rate, accuracy, and range side-by-side to pick your optimal
+                combo.</p>
+            </div>
+          </div>
+
           <div class="row-grid">
             <div class="field-group">
               <label for="weaponASelect">Weapon A</label>
@@ -77,73 +139,144 @@
               <select id="weaponBSelect"></select>
             </div>
           </div>
+
           <div id="weaponOutput" class="output-box"></div>
         </div>
       </section>
 
+      <!-- 4. WEAPON LIBRARY -->
       <section id="weapon-library" class="section-panel">
         <div class="card">
-          <h2>Weapon Library</h2>
-          <p>Browse grouped Free Fire guns by category.</p>
-          <div id="weaponLibraryOutput" class="output-box"></div>
-        </div>
-      </section>
-
-      <section id="sensitivity-generator" class="section-panel">
-        <div class="card">
-          <h2>200-max Sensitivity Generator</h2>
-          <p>Generate a Free Fire sensitivity preset based on device type and preferred speed.</p>
-          <div class="field-group">
-            <label for="deviceSelect">Device</label>
-            <select id="deviceSelect">
-              <optgroup label="Phone brands">
-                <option value="itel">Itel</option>
-                <option value="tecno">Tecno</option>
-                <option value="samsung">Samsung</option>
-                <option value="xiaomi">Xiaomi</option>
-                <option value="oppo">Oppo</option>
-                <option value="realme">Realme</option>
-                <option value="vivo">Vivo</option>
-              </optgroup>
-              <optgroup label="Other devices">
-                <option value="mobile">Generic mobile</option>
-                <option value="tablet">Tablet</option>
-                <option value="lowDpi">Low DPI mouse</option>
-                <option value="highDpi">High DPI mouse</option>
-              </optgroup>
-            </select>
-          </div>
-          <div class="field-group">
-            <label for="styleRange">Sensitivity strength</label>
-            <input id="styleRange" type="range" min="60" max="200" value="120" />
-            <div class="range-labels">
-              <span>Calm</span>
-              <span>Balanced</span>
-              <span>Fast</span>
+          <div class="card-header">
+            <div>
+              <h2>Armory &amp; Weapon Library</h2>
+              <p class="subtitle">Search by weapon name or filter by class to review tactical strengths.</p>
             </div>
           </div>
-          <div class="field-group">
-            <label for="sensitivityOutput">Generated preset</label>
-            <textarea id="sensitivityOutput" rows="10" readonly></textarea>
+
+          <div class="library-controls">
+            <div class="search-wrap">
+              <i class="bx bx-search"></i>
+              <input type="text" id="weaponSearchInput"
+                placeholder="Search weapons (e.g. MP40, M1887, Woodpecker, AWM)..." />
+            </div>
+            <div class="filter-pills" id="categoryFilterPills">
+              <button type="button" class="chip-btn active" data-category="all">All</button>
+              <button type="button" class="chip-btn" data-category="smgs">SMGs</button>
+              <button type="button" class="chip-btn" data-category="shotguns">Shotguns</button>
+              <button type="button" class="chip-btn" data-category="rifles">ARs</button>
+              <button type="button" class="chip-btn" data-category="marksman">Marksman</button>
+              <button type="button" class="chip-btn" data-category="snipers">Snipers</button>
+              <button type="button" class="chip-btn" data-category="pistols">Pistols</button>
+            </div>
           </div>
-          <button id="copyButton" class="button">Copy sensitivity</button>
+
+          <div id="weaponLibraryOutput" class="library-grid"></div>
         </div>
       </section>
-    </div>
 
-    <section class="section bottom-card">
-      <div class="card">
-        <h2>How to use this guide</h2>
-        <ol>
-          <li>Use tabs at the top to navigate between tools.</li>
-          <li>Build a skill set that fits your chosen character and playstyle.</li>
-          <li>Compare weapon choices before matches.</li>
-          <li>Generate and tune your sensitivity preset with practice.</li>
-        </ol>
-      </div>
-    </section>
+      <!-- 5. 200-MAX SENSITIVITY GENERATOR -->
+      <section id="sensitivity-generator" class="section-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>200-Scale Sensitivity Generator</h2>
+              <p class="subtitle">Calibrated for Free Fire's 0–200 sensitivity range with device touch-sampling
+                adjustments.</p>
+            </div>
+          </div>
+
+          <div class="row-grid">
+            <div class="field-group">
+              <label for="deviceSelect">Device / Brand</label>
+              <select id="deviceSelect">
+                <optgroup label="Android Brands">
+                  <option value="itel">Itel (Standard Touch)</option>
+                  <option value="tecno">Tecno (HiOS Touch)</option>
+                  <option value="infinix">Infinix (XOS Touch)</option>
+                  <option value="samsung">Samsung Galaxy</option>
+                  <option value="xiaomi">Xiaomi / Redmi / POCO</option>
+                  <option value="oppo">Oppo</option>
+                  <option value="realme">Realme</option>
+                  <option value="vivo">Vivo</option>
+                </optgroup>
+                <optgroup label="Other Platforms">
+                  <option value="iphone">iPhone / iOS</option>
+                  <option value="tablet">iPad / Android Tablet</option>
+                  <option value="emulator">PC Emulator (BlueStacks / MSI)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="dragStyleSelect">Aim Technique</label>
+              <select id="dragStyleSelect">
+                <option value="onetap">One-Tap Drag Headshot</option>
+                <option value="spray">SMG / AR Recoil Control</option>
+                <option value="allround">Balanced All-Rounder</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="slider-header">
+              <label for="styleRange">Base Sensitivity Strength</label>
+              <span id="rangeValueBadge" class="mono-badge">155 • Fast Drag</span>
+            </div>
+            <input id="styleRange" type="range" min="60" max="200" value="155" />
+            <div class="range-labels">
+              <span>60 (Steady)</span>
+              <span>130 (Balanced)</span>
+              <span>200 (Max Flick)</span>
+            </div>
+          </div>
+
+          <div id="sensVisualGrid" class="sens-cards-grid"></div>
+
+          <div class="field-group">
+            <label for="sensitivityOutput">Copy-Ready Preset</label>
+            <textarea id="sensitivityOutput" rows="8" readonly></textarea>
+          </div>
+
+          <div class="action-row">
+            <button id="copyButton" class="button"><i class="bx bx-copy"></i> Copy Sensitivity</button>
+            <button id="resetSensButton" class="button secondary"><i class="bx bx-reset"></i> Reset Default</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. REFLEX & DRAG-SHOT WARMUP -->
+      <section id="aim-trainer" class="section-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Headshot Reflex &amp; Reaction Drill</h2>
+              <p class="subtitle">Tap the glowing targets as fast as possible for 20 seconds to warm up finger speed
+                before ranked matches.</p>
+            </div>
+          </div>
+
+          <div class="drill-stats">
+            <div class="stat-pill"><span>Time</span><strong id="drillTime">20s</strong></div>
+            <div class="stat-pill"><span>Hits</span><strong id="drillHits">0</strong></div>
+            <div class="stat-pill"><span>Avg Reaction</span><strong id="drillReaction">-- ms</strong></div>
+            <div class="stat-pill"><span>Best Score</span><strong id="drillBest">0</strong></div>
+          </div>
+
+          <div id="drillArena" class="drill-arena">
+            <div class="drill-overlay" id="drillOverlay">
+              <p>Test your finger reaction speed on mobile or mouse.</p>
+              <button id="startDrillBtn" class="button"><i class="bx bx-play"></i> Start 20s Warmup</button>
+            </div>
+            <button type="button" id="drillTarget" class="drill-target" aria-label="Target"></button>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="index.js"></script>
 </body>
+
 </html>
