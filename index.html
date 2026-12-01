@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Fire Guide App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">Free Fire Trainer</span>
+        <h1>Mobile-responsive FF guide app</h1>
+        <p>Master your role, build characters, compare weapons, and generate sensitivities.</p>
+      </div>
+    </header>
+
+    <nav class="tab-nav">
+      <button class="tab-button active" data-section="role-improver">Role Improver</button>
+      <button class="tab-button" data-section="character-builder">Character Builder</button>
+      <button class="tab-button" data-section="weapon-comparator">Weapon Comparator</button>
+      <button class="tab-button" data-section="weapon-library">Weapon Library</button>
+      <button class="tab-button" data-section="sensitivity-generator">Sensitivity Gen</button>
+    </nav>
+
+    <div class="sections-container">
+      <section id="role-improver" class="section-panel active">
+        <div class="card">
+          <h2>Role Improver</h2>
+          <p>Choose your role and get a focused improvement plan for Free Fire squad play.</p>
+          <div class="field-group">
+            <label for="roleSelect">Select your role</label>
+            <select id="roleSelect">
+              <option value="attacker">Attacker</option>
+              <option value="defender">Defender</option>
+              <option value="support">Support</option>
+              <option value="sniper">Sniper</option>
+              <option value="rush">Rush</option>
+            </select>
+          </div>
+          <div id="roleOutput" class="output-box"></div>
+        </div>
+      </section>
+
+      <section id="character-builder" class="section-panel">
+        <div class="card">
+          <h2>Character Skill Builder</h2>
+          <p>Pick a character and playstyle to see the best skill configuration and synergy tips.</p>
+          <div class="field-group">
+            <label for="characterSelect">Character</label>
+            <select id="characterSelect"></select>
+          </div>
+          <div class="field-group">
+            <label for="skillStyleSelect">Playstyle</label>
+            <select id="skillStyleSelect">
+              <option value="aggressive">Aggressive</option>
+              <option value="balanced">Balanced</option>
+              <option value="support">Support</option>
+            </select>
+          </div>
+          <div id="skillOutput" class="output-box"></div>
+        </div>
+      </section>
+
+      <section id="weapon-comparator" class="section-panel">
+        <div class="card">
+          <h2>Weapon Comparator</h2>
+          <p>Compare two weapons by damage, range, fire rate, and best use cases.</p>
+          <div class="row-grid">
+            <div class="field-group">
+              <label for="weaponASelect">Weapon A</label>
+              <select id="weaponASelect"></select>
+            </div>
+            <div class="field-group">
+              <label for="weaponBSelect">Weapon B</label>
+              <select id="weaponBSelect"></select>
+            </div>
+          </div>
+          <div id="weaponOutput" class="output-box"></div>
+        </div>
+      </section>
+
+      <section id="weapon-library" class="section-panel">
+        <div class="card">
+          <h2>Weapon Library</h2>
+          <p>Browse grouped Free Fire guns by category.</p>
+          <div id="weaponLibraryOutput" class="output-box"></div>
+        </div>
+      </section>
+
+      <section id="sensitivity-generator" class="section-panel">
+        <div class="card">
+          <h2>200-max Sensitivity Generator</h2>
+          <p>Generate a Free Fire sensitivity preset based on device type and preferred speed.</p>
+          <div class="field-group">
+            <label for="deviceSelect">Device</label>
+            <select id="deviceSelect">
+              <optgroup label="Phone brands">
+                <option value="itel">Itel</option>
+                <option value="tecno">Tecno</option>
+                <option value="samsung">Samsung</option>
+                <option value="xiaomi">Xiaomi</option>
+                <option value="oppo">Oppo</option>
+                <option value="realme">Realme</option>
+                <option value="vivo">Vivo</option>
+              </optgroup>
+              <optgroup label="Other devices">
+                <option value="mobile">Generic mobile</option>
+                <option value="tablet">Tablet</option>
+                <option value="lowDpi">Low DPI mouse</option>
+                <option value="highDpi">High DPI mouse</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="styleRange">Sensitivity strength</label>
+            <input id="styleRange" type="range" min="60" max="200" value="120" />
+            <div class="range-labels">
+              <span>Calm</span>
+              <span>Balanced</span>
+              <span>Fast</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="sensitivityOutput">Generated preset</label>
+            <textarea id="sensitivityOutput" rows="10" readonly></textarea>
+          </div>
+          <button id="copyButton" class="button">Copy sensitivity</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="section bottom-card">
+      <div class="card">
+        <h2>How to use this guide</h2>
+        <ol>
+          <li>Use tabs at the top to navigate between tools.</li>
+          <li>Build a skill set that fits your chosen character and playstyle.</li>
+          <li>Compare weapon choices before matches.</li>
+          <li>Generate and tune your sensitivity preset with practice.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
